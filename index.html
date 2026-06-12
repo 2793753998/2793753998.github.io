@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>梁峻源 · 个人主页</title>
+    <style>
+        :root {
+            --bg:        #1a1d24;
+            --bg-soft:   #21252f;
+            --bg-card:   #282c38;
+            --text:      #c8ccd4;
+            --text-dim:  #8b8f9a;
+            --text-faint:#5f6370;
+            --accent:    #7b8cac;
+            --accent2:   #8e9bb8;
+            --blue-mist: #5c7099;
+            --purple-wash: #6b5e7a;
+            --line:      #2e3240;
+            --rain:      rgba(140, 155, 185, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.75;
+            letter-spacing: 0.03em;
+            overflow-x: hidden;
+        }
+
+        /* 雨丝背景 */
+        .rain-container {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .raindrop {
+            position: absolute;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--rain));
+            animation: rain-fall linear infinite;
+            opacity: 0;
+        }
+        @keyframes rain-fall {
+            0%   { transform: translateY(-100px); opacity: 0; }
+            5%   { opacity: 0.6; }
+            90%  { opacity: 0.1; }
+            100% { transform: translateY(105vh); opacity: 0; }
+        }
+        /* 窗框装饰 */
+        .window-frame {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none; z-index: 0;
+            border: 18px solid rgba(30, 33, 40, 0.7);
+            box-shadow: inset 0 0 80px rgba(20, 22, 28, 0.5);
+        }
+
+        /* 主容器 */
+        .container {
+            position: relative; z-index: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 48px 24px 60px;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            padding: 40px 20px 25px;
+        }
+        .header .sub-mark {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--text-faint);
+            margin-bottom: 20px;
+        }
+
+        /* 动漫形象 SVG */
+        .anime-figure {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .anime-figure svg {
+            width: 100%;
+            height: 100%;
+        }
+        .anime-glow {
+            position: absolute;
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108,120,160,0.18) 0%, transparent 70%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 0.06em;
+            margin-bottom: 4px;
+        }
+        .header .en-name {
+            font-size: 0.78rem;
+            color: var(--text-faint);
+            letter-spacing: 0.15em;
+            margin-bottom: 12px;
+        }
+        .header .motto {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            font-style: italic;
+            opacity: 0.75;
+        }
+        .header .divider {
+            width: 50px; height: 1px;
+            background: var(--line);
+            margin: 18px auto 0;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 30px 28px;
+            margin-bottom: 20px;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+        .card:hover {
+            border-color: #3a3f50;
+            box-shadow: 0 0 30px rgba(80, 90, 120, 0.08);
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 550;
+            color: var(--accent2);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.04em;
+        }
+        .card-title::before {
+            content: '';
+            width: 4px; height: 18px;
+            border-radius: 2px;
+            background: var(--blue-mist);
+            flex-shrink: 0;
+        }
+
+        /* 关于我 */
+        .intro-text p {
+            font-size: 0.93rem;
+            color: var(--text);
+            line-height: 1.9;
+        }
+        .intro-text p + p { margin-top: 10px; }
+        .highlight {
+            color: #c0c9db;
+            border-bottom: 1px dashed rgba(140,155,185,0.4);
+            padding-bottom: 1px;
+        }
+
+        /* 标签 */
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .tag {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: rgba(108,120,160,0.12);
+            color: var(--accent);
+            border: 1px solid rgba(108,120,160,0.18);
+            letter-spacing: 0.03em;
+        }
+
+        /* 联系方式 */
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.015);
+            text-decoration: none;
+            color: var(--text);
+            transition: background 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .contact-row:hover {
+            background: rgba(255,255,255,0.035);
+            border-color: var(--line);
+        }
+        .contact-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+        .dot-blue  { background: #6b7fa0; }
+        .dot-slate { background: #7a8ba8; }
+        .dot-purple { background: #8b7a9a; }
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-faint);
+            letter-spacing: 0.04em;
+        }
+        .contact-value {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        /* 二维码 */
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .qr-box {
+            background: #f0f1f4;
+            padding: 16px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .qr-box canvas, .qr-box img {
+            display: block;
+            border-radius: 4px;
+        }
+        .qr-hint {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            letter-spacing: 0.04em;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 28px 20px;
+            font-size: 0.75rem;
+            color: var(--text-faint);
+            letter-spacing: 0.05em;
+        }
+        .footer .akari {
+            display: inline-block;
+            opacity: 0.55;
+            filter: grayscale(0.3);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .container { padding: 28px 12px 40px; }
+            .card   { padding: 22px 16px; border-radius: 12px; }
+            .header { padding: 28px 10px 20px; }
+            .header h1 { font-size: 1.45rem; }
+            .anime-figure { width: 130px; height: 130px; }
+            .tag    { font-size: 0.75rem; padding: 4px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 雨丝背景 -->
+    <div class="rain-container" id="rain"></div>
+    <div class="window-frame"></div>
+
+    <!-- 主内容 -->
+    <main class="container">
+
+        <!-- 头部 -->
+        <header class="header">
+            <div class="sub-mark">· Personal Page ·</div>
+
+            <!-- 动漫形象 SVG -->
+            <div class="anime-figure">
+                <div class="anime-glow"></div>
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="46" rx="54" ry="52" fill="#2b2d3a"/>
+                    <path d="M48 68 Q42 95 44 120 Q44 135 54 138 L58 130 Q48 118 50 100 Q50 80 52 68Z" fill="#2b2d3a"/>
+                    <path d="M152 68 Q158 95 156 120 Q156 135 146 138 L142 130 Q152 118 150 100 Q150 80 148 68Z" fill="#2b2d3a"/>
+                    <path d="M52 58 Q65 28 100 28 Q135 28 148 58 Q145 42 130 36 Q115 30 100 30 Q85 30 70 36 Q55 42 52 58Z" fill="#383a48"/>
+                    <path d="M52 58 Q68 42 88 51 Q82 44 74 50Z" fill="#383a48"/>
+                    <path d="M148 58 Q132 42 112 51 Q118 44 126 50Z" fill="#383a48"/>
+                    <ellipse cx="100" cy="72" rx="42" ry="48" fill="#f5ede0"/>
+                    <path d="M68 58 Q78 54 88 57" stroke="#3a3b44" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    <path d="M112 57 Q122 54 132 58" stroke="#3a3b44" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="78" cy="70" rx="7" ry="6.5" fill="#fff"/>
+                    <ellipse cx="122" cy="70" rx="7" ry="6.5" fill="#fff"/>
+                    <ellipse cx="79" cy="71" rx="4.2" ry="4.5" fill="#3d404f"/>
+                    <ellipse cx="123" cy="71" rx="4.2" ry="4.5" fill="#3d404f"/>
+                    <ellipse cx="80" cy="69" rx="2" ry="1.8" fill="#fff"/>
+                    <ellipse cx="124" cy="69" rx="2" ry="1.8" fill="#fff"/>
+                    <path d="M71 73 Q78 77 85 73" stroke="#4a4c58" stroke-width="0.8" fill="none"/>
+                    <path d="M115 73 Q122 77 129 73" stroke="#4a4c58" stroke-width="0.8" fill="none"/>
+                    <path d="M100 76 Q98 82 97 83" stroke="#d5c8b8" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+                    <path d="M90 92 Q100 98 110 92" stroke="#b8a898" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="68" cy="80" rx="8" ry="5" fill="rgba(200,170,160,0.18)"/>
+                    <ellipse cx="132" cy="80" rx="8" ry="5" fill="rgba(200,170,160,0.18)"/>
+                    <rect x="92" y="114" width="16" height="14" rx="5" fill="#f0e8da"/>
+                    <path d="M80 126 Q100 118 120 126 L118 138 Q100 132 82 138Z" fill="#303340"/>
+                    <path d="M70 138 Q100 134 130 138 L132 175 L68 175Z" fill="#2a2c38"/>
+                    <path d="M82 138 Q100 145 118 138" stroke="#3a3c4a" stroke-width="0.7" fill="none"/>
+                </svg>
+            </div>
+
+            <h1>梁 峻 源</h1>
+            <p class="en-name">Liang Junyuan</p>
+            <p class="motto">「 不过是阴天而已，雨总会停的。 」</p>
+            <div class="divider"></div>
+        </header>
+
+        <!-- 关于我 -->
+        <section class="card">
+            <h2 class="card-title">关于我</h2>
+            <div class="intro-text">
+                <p>
+                    你好，我是<span class="highlight">梁峻源</span>，一名刚刚在中国走完高三旅程的毕业生。
+                </p>
+                <p>
+                    十二年的课本与试卷像一场漫长的雨季，如今站在毕业的门槛上，
+                    空气里还有潮湿的痕迹。但这没什么 — 雨后的天空总会比从前更干净一些。
+                </p>
+                <p>
+                    生活中总有值得期待的小事。比如<span class="highlight">东苑食堂的排骨</span>，
+                    酱汁浓郁、骨肉分明；还有那一碟<span class="highlight">清炒西蓝花</span>，
+                    翠绿爽口 — 它们是高三日子里为数不多的、确定的慰藉。
+                </p>
+                <p>
+                    喜欢安静地听雨、看动漫、在深夜里思考一些没有答案的问题。
+                    未来的路还不清楚，但<span class="highlight">慢慢走下去</span>就好。
+                </p>
+            </div>
+            <div class="tag-row">
+                <span class="tag">高三毕业生</span>
+                <span class="tag">动漫爱好者</span>
+                <span class="tag">排骨 & 西蓝花</span>
+                <span class="tag">深夜思考者</span>
+                <span class="tag">安静</span>
+                <span class="tag">东苑常驻人口</span>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section class="card">
+            <h2 class="card-title">找到我</h2>
+            <ul class="contact-list">
+                <li>
+                    <div class="contact-row">
+                        <span class="contact-dot dot-blue"></span>
+                        <div>
+                            <div class="contact-label">邮箱</div>
+                            <div class="contact-value">junyuan.liang@example.com</div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <div class="contact-row">
+                        <span class="contact-dot dot-slate"></span>
+                        <div>
+                            <div class="contact-label">微信</div>
+                            <div class="contact-value">junyuan_liang</div>
+                        </div>
+                    </div>
+                </li>
+                <li>
+                    <a class="contact-row" href="https://github.com" target="_blank" rel="noopener">
+                        <span class="contact-dot dot-purple"></span>
+                        <div>
+                            <div class="contact-label">GitHub</div>
+                            <div class="contact-value">github.com/junyuan-liang</div>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <div class="contact-row">
+                        <span class="contact-dot dot-blue"></span>
+                        <div>
+                            <div class="contact-label">QQ</div>
+                            <div class="contact-value">1234567890</div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 二维码 -->
+        <section class="card">
+            <h2 class="card-title">扫码加好友</h2>
+            <div class="qr-section">
+                <div class="qr-box" id="qrcode"></div>
+                <p class="qr-hint">窗外的雨停了，但对话框里的故事才刚刚开始。</p>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>「 <span class="akari">🌧️</span> 雨还在下，像在说话 」— 梁峻源 · 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- QRCode.js -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <!-- 雨丝 + 二维码 -->
+    <script>
+        (function() {
+            const rain = document.getElementById('rain');
+            const count = 60;
+            let html = '';
+            for (let i = 0; i < count; i++) {
+                const left = Math.random() * 100;
+                const delay = Math.random() * 8;
+                const dur  = 1.4 + Math.random() * 2.2;
+                const h    = 30 + Math.random() * 80;
+                html += '<div class="raindrop" style="left:' + left + '%;height:' + h + 'px;animation-delay:' + delay + 's;animation-duration:' + dur + 's;"></div>';
+            }
+            rain.innerHTML = html;
+        })();
+
+        new QRCode(document.getElementById('qrcode'), {
+            text: 'https://weixin.qq.com/',
+            width: 160,
+            height: 160,
+            colorDark: '#2e3140',
+            colorLight: '#f0f1f4',
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    </script>
+
+</body>
+</html>
